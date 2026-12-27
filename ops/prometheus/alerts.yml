@@ -1,0 +1,19 @@
+groups:
+  - name: ironclad
+    rules:
+      - alert: SearchIsSlow
+        expr: histogram_quantile(0.99, sum by (le) (rate(ironclad_request_seconds_bucket{route="/search"}[5m]))) > 0.5
+        for: 5m
+        annotations: { summary: "Search p99 is above 500 ms" }
+      - alert: RequestsAreFailing
+        expr: sum(rate(ironclad_requests_total{status=~"5.."}[5m])) / sum(rate(ironclad_requests_total[5m])) > 0.01
+        for: 5m
+        annotations: { summary: "More than 1% of requests fail" }
+      - alert: StreamIsBehind
+        expr: ironclad_stream_lag > 5000
+        for: 2m
+        annotations: { summary: "Events are waiting, so recommendations and the shield are stale" }
+      - alert: EventsAreRejected
+        expr: rate(ironclad_events_rejected_total[5m]) > 1
+        for: 5m
+        annotations: { summary: "Events are going to the dead-letter topic" }
