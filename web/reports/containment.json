@@ -1,0 +1,31 @@
+{
+  "data": "simulated marketplace weeks that the model never saw",
+  "worlds_per_style": 60,
+  "styles": {
+    "burst": {
+      "rings_found": 1.0,
+      "accounts_contained": 1.0,
+      "honest_accounts_swept_in": 8
+    },
+    "device_farm": {
+      "rings_found": 1.0,
+      "accounts_contained": 1.0,
+      "honest_accounts_swept_in": 1
+    },
+    "camouflage": {
+      "rings_found": 1.0,
+      "accounts_contained": 1.0,
+      "honest_accounts_swept_in": 28
+    },
+    "slow_drip": {
+      "rings_found": 0.9833333333333333,
+      "accounts_contained": 0.981205186880244,
+      "honest_accounts_swept_in": 5
+    }
+  },
+  "no_attack": {
+    "worlds": 60,
+    "honest_accounts": 155748,
+    "false_incidents": 0
+  }
+}

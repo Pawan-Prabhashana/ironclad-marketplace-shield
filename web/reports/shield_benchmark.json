@@ -1,0 +1,77 @@
+{
+  "data": "simulated marketplace weeks, disjoint seeds for training, validation and test",
+  "generalisation": {
+    "seen_styles": {
+      "styles": [
+        "burst",
+        "device_farm"
+      ],
+      "hand_written_rules": {
+        "auroc": 0.9981834267468325,
+        "auprc": 0.976863833738166,
+        "recall": 0.8450015285845307,
+        "precision": 0.9718706047819972,
+        "false_positive_rate": 0.0017777777777777779
+      },
+      "ironclad_shield": {
+        "auroc": 1.0,
+        "auprc": 1.0,
+        "recall": 1.0,
+        "precision": 0.9720653789004458,
+        "false_positive_rate": 0.002088888888888889
+      }
+    },
+    "unseen_styles": {
+      "styles": [
+        "camouflage",
+        "slow_drip"
+      ],
+      "hand_written_rules": {
+        "auroc": 0.8557718650793652,
+        "auprc": 0.24732019074980152,
+        "recall": 0.0006493506493506494,
+        "precision": 0.025974025974025976,
+        "false_positive_rate": 0.0016666666666666668
+      },
+      "ironclad_shield": {
+        "auroc": 0.952933979076479,
+        "auprc": 0.7380114412817591,
+        "recall": 0.43733766233766236,
+        "precision": 0.934119278779473,
+        "false_positive_rate": 0.002111111111111111
+      }
+    }
+  },
+  "production_model": {
+    "auroc": 0.9999995078299776,
+    "auprc": 0.9999925785551487,
+    "recall": 1.0,
+    "precision": 0.9783322390019698,
+    "false_positive_rate": 0.0014666666666666667,
+    "threshold": 0.004367185491435085
+  },
+  "extract_seconds": 0.402,
+  "events_in_window": 15082,
+  "feature_gain": {
+    "partner_network_overlap": 272404.4,
+    "partner_unverified_share": 158248.1,
+    "lockstep": 154710.5,
+    "target_surge": 33933.6,
+    "network_five_star_share": 26931.7,
+    "event_gap_log": 17913.9,
+    "accounts_on_network_log": 11747.0,
+    "partner_five_star_share": 6971.0,
+    "peel_density": 5744.0,
+    "unverified_review_share": 4912.1,
+    "reviews": 4760.6,
+    "purchase_rate": 3931.7,
+    "lockstep_partners_log": 2066.2,
+    "clicks": 1960.4,
+    "partner_age_log": 676.2,
+    "accounts_on_device_log": 579.2,
+    "account_age_log": 429.3,
+    "five_star_share": 352.5,
+    "rating_gap": 178.8,
+    "products": 16.2
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "dataset": "ESCI, US locale, task 1 (small version)",
+  "test_queries": 8956,
+  "test_judgements": 181701,
+  "ranking_judged_products": {
+    "Random order": {
+      "ndcg": 0.7467426567610829,
+      "ci95": [
+        0.7432344698134126,
+        0.7502356084349758
+      ],
+      "ndcg@10": 0.5771836631794625
+    },
+    "BM25": {
+      "ndcg": 0.826536989140743,
+      "ci95": [
+        0.8233987092095235,
+        0.8295674400288627
+      ],
+      "ndcg@10": 0.7054548128859722
+    },
+    "Two-tower encoder": {
+      "ndcg": 0.8240197128218472,
+      "ci95": [
+        0.8208823967710824,
+        0.8271062173970662
+      ],
+      "ndcg@10": 0.7047848581987065
+    },
+    "Ironclad reranker": {
+      "ndcg": 0.8443807527393881,
+      "ci95": [
+        0.8413699509682392,
+        0.8472691456068369
+      ],
+      "ndcg@10": 0.735266455627768
+    }
+  },
+  "reranker_minus_bm25_ci95": [
+    0.015864755157751022,
+    0.019876873015069452
+  ],
+  "full_catalogue_retrieval": {
+    "queries": 2000,
+    "catalogue": 482105,
+    "BM25": {
+      "recall@10": 0.30706126298633596,
+      "recall@100": 0.5845435694610966
+    },
+    "Dense": {
+      "recall@10": 0.20776195856374524,
+      "recall@100": 0.5104066519504395
+    },
+    "Hybrid": {
+      "recall@10": 0.27831709099986107,
+      "recall@100": 0.6148067555357672
+    }
+  },
+  "feature_gain": {
+    "dense_z": 14690.2,
+    "bm25_all_z": 6880.9,
+    "title_idf_coverage_z": 5382.5,
+    "missing_idf": 5082.7,
+    "bm25_title_z": 3079.6,
+    "dense_rank": 3040.1,
+    "title_terms": 2868.4,
+    "dense": 1703.7,
+    "number_match": 1365.0,
+    "title_precision": 1315.6,
+    "title_idf_coverage": 1221.4,
+    "bm25_title": 1200.6,
+    "bm25_all_rank": 1159.6,
+    "title_coverage": 1141.5,
+    "bullet_idf_coverage": 1093.5,
+    "bm25_all": 1054.4,
+    "bm25_title_rank": 946.4,
+    "first_match_position": 889.6,
+    "title_idf_coverage_rank": 821.7,
+    "phrase_match": 810.0,
+    "brand_in_query": 623.8,
+    "number_mismatch": 503.2,
+    "head_term_match": 483.4,
+    "query_terms": 305.7,
+    "brand_match": 130.4,
+    "color_match": 116.7
+  }
+}

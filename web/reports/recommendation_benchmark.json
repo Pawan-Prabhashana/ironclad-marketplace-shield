@@ -1,0 +1,28 @@
+{
+  "dataset": "Amazon Video Games, last purchase held out",
+  "people": 29341,
+  "items": 23714,
+  "ranking": "against the full catalogue, with no sampled negatives",
+  "methods": {
+    "Popularity": {
+      "hit@10": 0.021846562830169388,
+      "ndcg@10": 0.012526307795625028
+    },
+    "Live session vector": {
+      "hit@10": 0.06843665860059303,
+      "ndcg@10": 0.035341345949136266
+    },
+    "Session vector, 1 purchase behind": {
+      "hit@10": 0.047339899798916195,
+      "ndcg@10": 0.023906619769715733
+    },
+    "Session vector, 2 purchases behind": {
+      "hit@10": 0.03561569135339627,
+      "ndcg@10": 0.01758740713438274
+    },
+    "Session vector, 5 purchases behind": {
+      "hit@10": 0.019903888756347774,
+      "ndcg@10": 0.010354716765064182
+    }
+  }
+}
