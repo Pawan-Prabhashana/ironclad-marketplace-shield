@@ -1,6 +1,6 @@
 # Ironclad
 
-[![ci](https://github.com/Pawan-Prabhashana/ironclad-autonomous-engineer/actions/workflows/ci.yml/badge.svg)](https://github.com/Pawan-Prabhashana/ironclad-autonomous-engineer/actions/workflows/ci.yml)
+[![ci](https://github.com/Pawan-Prabhashana/ironclad-marketplace-shield/actions/workflows/ci.yml/badge.svg)](https://github.com/Pawan-Prabhashana/ironclad-marketplace-shield/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
 Marketplace search and recommendations that keep working while fake accounts attack them.
@@ -17,7 +17,7 @@ A/B tests and training data that they touched. Nobody has to press a button.
 You need Docker with about 6 GB of memory.
 
 ```bash
-git clone https://github.com/Pawan-Prabhashana/ironclad-autonomous-engineer.git ironclad
+git clone https://github.com/Pawan-Prabhashana/ironclad-marketplace-shield.git ironclad
 cd ironclad
 docker compose up --build
 ```
