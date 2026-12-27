@@ -1,0 +1,67 @@
+# The same product without Kafka and Elasticsearch, for slow connections and small machines.
+# Redis Streams carries the events and Postgres does the keyword search.
+#
+#   docker compose -f docker-compose.light.yml up --build
+name: ironclad-light
+
+x-app: &app
+  image: ironclad-app
+  build: .
+  environment:
+    IRONCLAD_DATABASE_URL: postgresql://ironclad_app:ironclad_app@postgres:5432/ironclad
+    IRONCLAD_ADMIN_DATABASE_URL: postgresql://ironclad:ironclad@postgres:5432/ironclad
+    IRONCLAD_REDIS_URL: redis://redis:6379/0
+    IRONCLAD_EVENT_BUS: redis
+    IRONCLAD_SEARCH_BACKEND: postgres
+    IRONCLAD_JWT_SECRET: ${IRONCLAD_JWT_SECRET:-local-development-only-change-me-please}
+    IRONCLAD_PUBLIC_URL: http://localhost:${WEB_PORT:-3000}
+    FORWARDED_ALLOW_IPS: "*"
+  volumes: [registry:/app/models/registry]
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment: { POSTGRES_USER: ironclad, POSTGRES_PASSWORD: ironclad, POSTGRES_DB: ironclad }
+    volumes: [postgres:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U ironclad -h 127.0.0.1"], interval: 3s, timeout: 3s, retries: 30 }
+
+  redis:
+    image: redis:7-alpine
+    # Events live here until the worker has stored them, so nothing may be evicted.
+    command: ["redis-server", "--maxmemory", "512mb", "--maxmemory-policy", "noeviction", "--save", ""]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 3s, timeout: 3s, retries: 30 }
+
+  setup:
+    <<: *app
+    command: ["ironclad", "setup"]
+    restart: "no"
+    depends_on: { postgres: { condition: service_healthy } }
+
+  api:
+    <<: *app
+    depends_on: &ready
+      setup: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/ready', timeout=4)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  worker:
+    <<: *app
+    command: ["ironclad", "worker", "--traffic"]
+    depends_on: *ready
+
+  web:
+    build: web
+    environment: { API_URL: "http://api:8000" }
+    depends_on: { api: { condition: service_healthy } }
+    ports: ["127.0.0.1:${WEB_PORT:-3000}:3000"]
+    restart: unless-stopped
+
+volumes:
+  postgres:
+  registry:
