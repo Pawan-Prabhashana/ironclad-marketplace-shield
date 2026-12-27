@@ -1,0 +1,25 @@
+{
+  "threshold": 0.004367185491435085,
+  "features": [
+    "reviews",
+    "clicks",
+    "products",
+    "purchase_rate",
+    "unverified_review_share",
+    "five_star_share",
+    "rating_gap",
+    "account_age_log",
+    "event_gap_log",
+    "accounts_on_device_log",
+    "accounts_on_network_log",
+    "network_five_star_share",
+    "lockstep",
+    "lockstep_partners_log",
+    "partner_age_log",
+    "partner_five_star_share",
+    "partner_unverified_share",
+    "partner_network_overlap",
+    "peel_density",
+    "target_surge"
+  ]
+}
