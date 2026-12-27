@@ -1,0 +1,8 @@
+Ironclad
+Copyright 2026 Pawan Prabhashana
+
+data/demo and data/training contain material derived from the Shopping Queries Dataset (ESCI),
+Copyright Amazon.com, Inc. or its affiliates, licensed under the Apache License 2.0:
+https://github.com/amazon-science/esci-data
+Changes: a subset of US products was selected, descriptions were shortened, and invented shops and
+prices were added. Training rows are numeric features computed from the original text.

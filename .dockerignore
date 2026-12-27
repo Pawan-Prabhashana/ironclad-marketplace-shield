@@ -1,0 +1,15 @@
+.git
+.github
+.venv
+**/node_modules
+**/.next
+**/__pycache__
+artifacts
+data/raw
+data/interim
+docs
+mlruns
+models/registry
+tests
+web
+.env
