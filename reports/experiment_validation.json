@@ -1,0 +1,65 @@
+{
+  "peeking": {
+    "worlds": 2000,
+    "users_per_arm": 10000,
+    "looks": 20,
+    "false_win_rate": {
+      "fixed_horizon_with_peeking": 0.251,
+      "fixed_horizon_one_look": 0.051,
+      "always_valid_with_peeking": 0.009
+    }
+  },
+  "bot_pollution": {
+    "worlds": 2000,
+    "true_lift": 0.01,
+    "mean_estimate": {
+      "clean": 0.0100838,
+      "polluted": 0.046305741513708705,
+      "filtered": 0.013924748853625471
+    },
+    "interval_contains_truth": {
+      "clean": 0.999,
+      "polluted": 0.0,
+      "filtered": 0.937
+    },
+    "filtered_split_passes_ratio_check": 1.0
+  },
+  "off_policy_replay": {
+    "all": {
+      "logged_policy_click_rate": 0.0042,
+      "naive_error": 0.00039999999999999975,
+      "estimated_random_policy": 0.0023337138931618065,
+      "ci95": [
+        0.0010137079535636076,
+        0.004264220166216433
+      ],
+      "true_random_policy": 0.0038,
+      "true_inside_interval": true,
+      "effective_samples": 340
+    },
+    "men": {
+      "logged_policy_click_rate": 0.0069,
+      "naive_error": 0.0023,
+      "estimated_random_policy": 0.003189423162277403,
+      "ci95": [
+        0.0017981287757030133,
+        0.004954718498161724
+      ],
+      "true_random_policy": 0.0046,
+      "true_inside_interval": true,
+      "effective_samples": 656
+    },
+    "women": {
+      "logged_policy_click_rate": 0.0046,
+      "naive_error": 0.0,
+      "estimated_random_policy": 0.0023730461434477677,
+      "ci95": [
+        0.0004252126193894886,
+        0.0148798430737874
+      ],
+      "true_random_policy": 0.0046,
+      "true_inside_interval": true,
+      "effective_samples": 2
+    }
+  }
+}

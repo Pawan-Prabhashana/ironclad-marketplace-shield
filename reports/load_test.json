@@ -1,0 +1,30 @@
+{
+  "machine": "cloud VM, 2 shared vCPUs, one API process, Postgres, Redis, stream worker and load generator on the same machine, Postgres keyword search",
+  "endpoint": "/search",
+  "levels": [
+    {
+      "shoppers": 1,
+      "per_second": 21.9,
+      "p50_ms": 41.2,
+      "p95_ms": 74.4,
+      "p99_ms": 108.9,
+      "errors": 0
+    },
+    {
+      "shoppers": 4,
+      "per_second": 43.1,
+      "p50_ms": 88.5,
+      "p95_ms": 139.2,
+      "p99_ms": 184.9,
+      "errors": 0
+    },
+    {
+      "shoppers": 16,
+      "per_second": 43.1,
+      "p50_ms": 361.3,
+      "p95_ms": 525.3,
+      "p99_ms": 620.3,
+      "errors": 0
+    }
+  ]
+}
