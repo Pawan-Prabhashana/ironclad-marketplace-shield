@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Logo, Wordmark } from "@/components/Logo";
 
 const LINKS = [
   ["/", "Live defence"],
@@ -15,11 +16,8 @@ export function Nav() {
   return (
     <header className="nav">
       <Link href="/" className="mark" aria-label="Ironclad home">
-        <svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true">
-          <path d="M2 5h24v9.5C26 20.5 20 25 14 27 8 25 2 20.5 2 14.500z" fill="currentColor" />
-          <path d="M5.500 14.500h17" stroke="#f2b705" strokeWidth="2.600" />
-        </svg>
-        Ironclad
+        <Logo size={34} />
+        <Wordmark height={13} />
       </Link>
       <nav aria-label="Main">
         {LINKS.map(([href, label]) => {

@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/images/logo.svg" alt="Ironclad" width="420"></p>
+
 # Ironclad
 
 [![ci](https://github.com/Pawan-Prabhashana/ironclad-marketplace-shield/actions/workflows/ci.yml/badge.svg)](https://github.com/Pawan-Prabhashana/ironclad-marketplace-shield/actions/workflows/ci.yml)
@@ -31,6 +33,10 @@ Watch the two rankings split.
 | Store | Search 20,321 real Amazon products. Open one and the recommendations change |
 | For shops | Sign in as `kestrel-outdoor@demo.shop` with `ironclad-demo` |
 | Results | Every benchmark below, plus the state of the running models |
+
+**On a slow connection or a small machine**, run
+`docker compose -f docker-compose.light.yml up --build`. It leaves out Kafka and Elasticsearch, the two
+heaviest downloads, and uses Redis and Postgres for the same jobs. Everything on screen works the same.
 
 If port 3000 is taken, use `WEB_PORT=3005 docker compose up --build`.
 
