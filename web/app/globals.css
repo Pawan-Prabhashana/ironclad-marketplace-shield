@@ -8,7 +8,6 @@
   --oxide: #b5361f;
   --oxide-wash: #f6ddd6;
   --water: #0b57f0;
-  --spark: #36a4fd;
   --gap: clamp(1rem, 3vw, 2.5rem);
 }
 
@@ -34,15 +33,14 @@ button, input, select { font: inherit; color: inherit; }
 
 /* Navigation */
 .nav {
-  background: #000; color: #fff; display: flex; flex-wrap: wrap; align-items: center;
+  background: #fff; border-bottom: 1px solid var(--seam); display: flex; flex-wrap: wrap; align-items: center;
   gap: 0.4rem 2rem; padding: 0.8rem max(var(--gap), calc((100vw - 1180px) / 2 + var(--gap)));
 }
 .mark { display: inline-flex; gap: 0.8rem; align-items: center; text-decoration: none; margin-right: auto; }
 .nav nav { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; }
 .nav nav a { text-decoration: none; padding: 0.35rem 0; border-bottom: 3px solid transparent; }
-.nav nav a:hover { border-color: #5a6678; }
-.nav nav a[aria-current] { border-color: var(--spark); }
-.nav :focus-visible { outline-color: var(--spark); }
+.nav nav a:hover { border-color: var(--seam); }
+.nav nav a[aria-current] { border-color: var(--water); }
 
 /* Live defence */
 .hero { padding: clamp(2.2rem, 6vw, 4.5rem) 0 2rem; display: grid; gap: 1.1rem; }
